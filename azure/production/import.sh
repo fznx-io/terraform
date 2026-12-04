@@ -36,9 +36,6 @@ terraform import $VAR_FILES 'module.rg_production.azurerm_resource_group.this' \
 terraform import $VAR_FILES 'module.rg_network_watcher.azurerm_resource_group.this' \
   "/subscriptions/${SUBSCRIPTION_ID}/resourceGroups/NetworkWatcherRG"
 
-terraform import $VAR_FILES 'module.rg_cloud_shell_storage.azurerm_resource_group.this' \
-  "/subscriptions/${SUBSCRIPTION_ID}/resourceGroups/cloud-shell-storage-southeastasia"
-
 echo -e "${GREEN}✓ Resource Groups imported${NC}"
 echo ""
 
@@ -94,15 +91,6 @@ terraform import $VAR_FILES 'module.vm_01.azurerm_linux_virtual_machine.this' \
   "/subscriptions/${SUBSCRIPTION_ID}/resourceGroups/production/providers/Microsoft.Compute/virtualMachines/vm-01"
 
 echo -e "${GREEN}✓ Virtual Machine imported${NC}"
-echo ""
-
-echo -e "${YELLOW}Step 7: Importing Storage Account${NC}"
-echo "-------------------------------------------"
-
-terraform import $VAR_FILES 'module.storage_cloud_shell.azurerm_storage_account.this' \
-  "/subscriptions/${SUBSCRIPTION_ID}/resourceGroups/cloud-shell-storage-southeastasia/providers/Microsoft.Storage/storageAccounts/cs11003200559f3eafb"
-
-echo -e "${GREEN}✓ Storage Account imported${NC}"
 echo ""
 
 echo -e "${GREEN}=========================================="

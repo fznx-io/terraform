@@ -8,8 +8,6 @@ rg_production_name          = "production"
 rg_production_location      = "eastus"
 rg_network_watcher_name     = "NetworkWatcherRG"
 rg_network_watcher_location = "australiaeast"
-rg_cloud_shell_name         = "cloud-shell-storage-southeastasia"
-rg_cloud_shell_location     = "southeastasia"
 
 # Virtual Network
 vnet_name               = "vm-01-vnet"
@@ -61,9 +59,6 @@ virtual_machines = {
   }
 }
 
-# Storage Account
-storage_account_name     = "cs11003200559f3eafb"
-storage_account_location = "southeastasia"
 
 # Tags
 tags = {}
