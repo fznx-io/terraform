@@ -18,12 +18,4 @@ output "vm_ids" {
   value       = { for k, v in module.virtual_machines : k => v.id }
 }
 
-output "storage_account_name" {
-  description = "Name of the cloud shell storage account"
-  value       = module.storage_cloud_shell.name
-}
 
-output "storage_account_primary_blob_endpoint" {
-  description = "Primary blob endpoint for cloud shell storage"
-  value       = module.storage_cloud_shell.primary_blob_endpoint
-}

@@ -15,13 +15,6 @@ module "rg_network_watcher" {
   tags     = var.tags
 }
 
-module "rg_cloud_shell_storage" {
-  source = "../../modules/resource-group"
-
-  name     = var.rg_cloud_shell_name
-  location = var.rg_cloud_shell_location
-  tags     = var.tags
-}
 
 # Virtual Network
 module "vnet_vm_01" {
@@ -310,22 +303,3 @@ resource "azurerm_virtual_machine_extension" "vm_01_setup" {
   }
 }
 
-# Cloud Shell Storage Account
-module "storage_cloud_shell" {
-  source = "../../modules/storage-account"
-
-  name                            = var.storage_account_name
-  resource_group_name             = module.rg_cloud_shell_storage.name
-  location                        = var.storage_account_location
-  account_tier                    = "Standard"
-  account_replication_type        = "LRS"
-  account_kind                    = "StorageV2"
-  access_tier                     = "Hot"
-  enable_https_traffic_only       = true
-  min_tls_version                 = "TLS1_2"
-  allow_nested_items_to_be_public = false
-
-  tags = merge(var.tags, {
-    "ms-resource-usage" = "azure-cloud-shell"
-  })
-}

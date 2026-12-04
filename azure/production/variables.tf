@@ -25,15 +25,7 @@ variable "rg_network_watcher_location" {
   type        = string
 }
 
-variable "rg_cloud_shell_name" {
-  description = "Name of the cloud shell storage resource group"
-  type        = string
-}
 
-variable "rg_cloud_shell_location" {
-  description = "Location of the cloud shell storage resource group"
-  type        = string
-}
 
 # Virtual Network
 variable "vnet_name" {
@@ -108,15 +100,7 @@ variable "vm_admin_ssh_keys" {
 }
 
 # Storage Account
-variable "storage_account_name" {
-  description = "Name of the cloud shell storage account"
-  type        = string
-}
 
-variable "storage_account_location" {
-  description = "Location of the storage account"
-  type        = string
-}
 
 # Tags
 variable "tags" {
