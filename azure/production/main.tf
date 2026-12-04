@@ -101,7 +101,7 @@ module "public_ips" {
   name                    = each.value.public_ip_name
   resource_group_name     = module.rg_production.name
   location                = each.value.location
-  allocation_method       = "Dynamic"
+  allocation_method       = "Static"
   sku                     = "Basic"
   ip_version              = "IPv4"
   idle_timeout_in_minutes = 4
@@ -153,7 +153,7 @@ module "virtual_machines" {
   os_disk = {
     name                 = each.value.os_disk_name
     caching              = "ReadWrite"
-    storage_account_type = "Premium_LRS"
+    storage_account_type = "StandardSSD_LRS"
     disk_size_gb         = each.value.os_disk_size_gb
   }
 
