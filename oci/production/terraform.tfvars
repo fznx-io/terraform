@@ -1,5 +1,11 @@
 region = "ap-batam-1"
 
+# The whole Always Free allowance (docs checked 2026-12-12, see variables.tf):
+# A1 2 OCPU / 12 GB, 200 GB block storage, all on this one instance.
+ocpus                   = 2
+memory_in_gbs           = 12
+boot_volume_size_in_gbs = 200
+
 # Same list as azure/production (origin lock: only Cloudflare reaches 80/443)
 cloudflare_ip_ranges = [
   "173.245.48.0/20",

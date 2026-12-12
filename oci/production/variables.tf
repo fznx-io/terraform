@@ -50,38 +50,58 @@ variable "public_subnet_cidr" {
   default     = "10.2.1.0/24"
 }
 
-# Always Free covers 3,000 OCPU-hours and 18,000 GB-hours of A1 per month
-# (4 OCPU / 24 GB). Oracle reportedly cut that to 2 / 12 in Aug 2026, so stay
-# at or under 2 / 12 to be free under either.
+# Always Free sizing, from Oracle's own page (checked 2026-12-12; page last
+# modified 2026-06-12):
+# https://docs.oracle.com/en-us/iaas/Content/FreeTier/resourceref.htm
+#   A1: "the first 1,500 OCPU hours and 9,000 GB hours per month for free"
+#       = 2 OCPUs / 12 GB total (the old 3,000 / 18,000 = 4 / 24 no longer applies)
+#   Block storage: "200 GB total of combined boot volume and block volume"
+#       in the home region, plus five volume backups.
+# fznx-01 takes the whole allowance: 2 OCPU, 12 GB, 200 GB boot volume. Raising
+# any of these, or adding a second instance or a block volume, is billed.
 variable "ocpus" {
-  description = "A1 OCPUs (Always Free: keep <= 2)"
+  description = "A1 OCPUs (Always Free total: 2)"
   type        = number
   default     = 2
 
   validation {
     condition     = var.ocpus >= 1 && var.ocpus <= 2
-    error_message = "Keep ocpus between 1 and 2 to stay within Always Free."
+    error_message = "Keep ocpus between 1 and 2 to stay within Always Free (1,500 OCPU-hours/month)."
   }
 }
 
 variable "memory_in_gbs" {
-  description = "A1 memory in GB (Always Free: keep <= 12)"
+  description = "A1 memory in GB (Always Free total: 12)"
   type        = number
   default     = 12
 
   validation {
     condition     = var.memory_in_gbs >= 1 && var.memory_in_gbs <= 12
-    error_message = "Keep memory_in_gbs at or under 12 to stay within Always Free."
+    error_message = "Keep memory_in_gbs at or under 12 to stay within Always Free (9,000 GB-hours/month)."
   }
 }
 
 variable "boot_volume_size_in_gbs" {
-  description = "Boot volume size (Always Free covers 200 GB of block storage in total)"
+  description = "Boot volume size (Always Free: 200 GB of boot + block volume storage in total)"
   type        = number
-  default     = 50
+  default     = 200
 
   validation {
     condition     = var.boot_volume_size_in_gbs >= 50 && var.boot_volume_size_in_gbs <= 200
-    error_message = "Boot volume must be 50-200 GB (OCI minimum is 50, Always Free total is 200)."
+    error_message = "Boot volume must be 50-200 GB (OCI default/minimum is 50, Always Free total is 200)."
   }
+}
+
+# Budget (monthly-1usd). The recipient is personal: set it in
+# secrets.auto.tfvars (gitignored), not here.
+variable "budget_alert_email" {
+  description = "Recipient of the budget alert emails"
+  type        = string
+  sensitive   = true
+}
+
+variable "budget_amount" {
+  description = "Monthly budget in USD; any spend at all means Always Free was exceeded"
+  type        = number
+  default     = 1
 }

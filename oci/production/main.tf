@@ -156,6 +156,9 @@ resource "oci_core_instance" "fznx_01" {
     source_type             = "image"
     source_id               = data.oci_core_images.ubuntu_2404_arm.images[0].id
     boot_volume_size_in_gbs = var.boot_volume_size_in_gbs
+    # Balanced (10 VPUs/GB), the OCI default and the Always Free level. Higher
+    # Performance Units are billed per GB-month even inside the free 200 GB.
+    boot_volume_vpus_per_gb = "10"
   }
 
   # The public IP is the reserved one below, attached to this VNIC's
