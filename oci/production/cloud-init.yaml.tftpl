@@ -1,0 +1,63 @@
+#cloud-config
+# First-boot setup for fznx-01 (Ubuntu 24.04 aarch64). Rendered by Terraform's
+# templatefile(); only first boot uses it (user_data changes are ignored).
+
+timezone: Asia/Jakarta
+
+users:
+  - default
+  - name: fauzan
+    gecos: fauzan
+    shell: /bin/bash
+    groups: [sudo, adm]
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+package_update: true
+package_upgrade: true
+packages:
+  - nginx
+  - unattended-upgrades
+  - ca-certificates
+  - curl
+
+write_files:
+  - path: /etc/apt/apt.conf.d/20auto-upgrades
+    permissions: "0644"
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+
+runcmd:
+  # Oracle's Ubuntu images ship /etc/iptables/rules.v4 that REJECTs all input
+  # except 22. Open 80/443 just before that REJECT (the security list already
+  # limits them to Cloudflare) and persist. This runs BEFORE Docker is
+  # installed so the saved rules don't capture Docker's own chains; don't run
+  # `netfilter-persistent save` again once Docker is up.
+  - |
+    set -e
+    for port in 443 80; do
+      if ! iptables -C INPUT -p tcp -m state --state NEW -m tcp --dport $port -j ACCEPT 2>/dev/null; then
+        n=$(iptables -L INPUT --line-numbers -n | awk '$2 == "REJECT" { print $1; exit }')
+        if [ -n "$n" ]; then
+          iptables -I INPUT "$n" -p tcp -m state --state NEW -m tcp --dport $port -j ACCEPT
+        else
+          iptables -A INPUT -p tcp -m state --state NEW -m tcp --dport $port -j ACCEPT
+        fi
+      fi
+    done
+    netfilter-persistent save
+  # Docker Engine + compose plugin from Docker's apt repo (arm64)
+  - |
+    set -e
+    install -m 0755 -d /etc/apt/keyrings
+    curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+    chmod a+r /etc/apt/keyrings/docker.asc
+    echo "deb [arch=$(dpkg --print-architecture) signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu $(. /etc/os-release && echo "$VERSION_CODENAME") stable" > /etc/apt/sources.list.d/docker.list
+    apt-get update
+    DEBIAN_FRONTEND=noninteractive apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+    usermod -aG docker fauzan
+  - systemctl enable --now docker nginx unattended-upgrades
+  - echo "cloud-init done $(date -Is)" >> /var/log/fznx-setup.log
