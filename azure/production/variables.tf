@@ -81,7 +81,6 @@ variable "virtual_machines" {
     name                   = string
     location               = string
     size                   = string
-    admin_username         = string
     os_disk_name           = string
     os_disk_size_gb        = number
     image_publisher        = string
@@ -92,6 +91,12 @@ variable "virtual_machines" {
     public_ip_domain_label = string
     nic_name               = string
   }))
+}
+
+variable "vm_admin_username" {
+  description = "Admin username for the VMs (set in secrets.auto.tfvars, not committed)"
+  type        = string
+  sensitive   = true
 }
 
 variable "vm_admin_ssh_keys" {

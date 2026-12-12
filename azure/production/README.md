@@ -47,11 +47,11 @@ This configuration manages the following Azure resources:
 Copy the secrets template and fill in your values:
 
 ```bash
-cp secrets.tfvars.example secrets.tfvars
-# Edit secrets.tfvars with your SSH public key
+cp secrets.auto.tfvars.example secrets.auto.tfvars
+# Edit secrets.auto.tfvars: subscription ID, VM admin username, SSH public keys
 ```
 
-**Important:** Never commit `secrets.tfvars` to version control!
+**Important:** Never commit `secrets.auto.tfvars` to version control!
 
 ### 2. Configure Variables
 
@@ -115,9 +115,10 @@ Contains non-sensitive configuration:
 - VM sizes and settings
 - Image details
 
-### secrets.tfvars
-Contains sensitive data (gitignored):
+### secrets.auto.tfvars
+Contains sensitive data (gitignored, loaded automatically):
 - Azure subscription ID
+- VM admin username (`vm_admin_username`)
 - SSH public keys
 - Other sensitive credentials
 
