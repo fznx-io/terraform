@@ -4,6 +4,7 @@
 #   - compute: only A1, at most 2 OCPU / 12 GB (all other shapes, GPUs and the
 #     E2.1.Micro are zeroed)
 #   - block storage: at most 200 GB total (boot + block volumes)
+#   - volume backups: at most 5, the free-backup-count allowance (backup.tf)
 # fznx-01 uses exactly 2 / 12 / 200, so resizing it up or adding a volume is
 # refused until these are raised on purpose.
 resource "oci_limits_quota" "always_free" {
@@ -18,5 +19,6 @@ resource "oci_limits_quota" "always_free" {
     "set compute-core quota standard-a1-core-count to ${var.ocpus} in tenancy",
     "set compute-memory quota standard-a1-memory-count to ${var.memory_in_gbs} in tenancy",
     "set block-storage quota total-storage-gb to ${var.boot_volume_size_in_gbs} in tenancy",
+    "set block-storage quota backup-count to 5 in tenancy",
   ]
 }

@@ -17,6 +17,12 @@ whole Always Free A1 and block storage allowance on one VM.
   (2 OCPU / 12 GB) and block storage capped at 200 GB, so nothing beyond
   Always Free can be created. Budgets only alert; the quota is the hard limit.
   Raise it in `quotas.tf` before resizing or adding volumes.
+- Boot volume backups (`backup.tf`): incremental, daily at 03:00 UTC kept 47 h
+  and weekly on Wednesday 15:00 UTC kept 13 days, so at most 2 + 2 exist. The
+  quota caps backups at 5 (the free allowance), which leaves one slot for a
+  manual backup. Restore by replacing fznx-01's boot volume from a backup
+  (Instance → Boot volume → Replace) rather than launching a new instance,
+  which needs scarce A1 capacity.
 
 ## Setup
 - Auth: `~/.oci/config` profile `DEFAULT` (`oci_config_profile` to change).
