@@ -47,7 +47,7 @@ dns_records = {
 redirect_rules = [
   {
     expression  = "(http.host eq \"linkedin.fznx.io\")"
-    target_url  = "https://linkedin.com/in/fauzan-n"
+    target_url  = "https://linkedin.com/in/fauzanx"
     status_code = 301
     description = "Redirect linkedin.fznx.io to LinkedIn profile"
   },
