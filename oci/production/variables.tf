@@ -17,9 +17,14 @@ variable "tenancy_ocid" {
 }
 
 # Set in secrets.auto.tfvars (gitignored)
-variable "ssh_public_key" {
-  description = "SSH public key for the fauzan user (the same key as on the Azure vm-01)"
-  type        = string
+variable "ssh_public_keys" {
+  description = "SSH public keys for the fauzan user: the same keys as vm-01's authorized_keys (Fauzan's Mac + the GitHub Actions deploy key)"
+  type        = list(string)
+
+  validation {
+    condition     = length(var.ssh_public_keys) > 0
+    error_message = "At least one SSH public key is required."
+  }
 }
 
 variable "ssh_source" {

@@ -13,7 +13,7 @@ Oracle Cloud Always Free host for fznx.io in `ap-batam-1`: one Ampere A1
 ## Setup
 - Auth: `~/.oci/config` profile `DEFAULT` (`oci_config_profile` to change).
 - `cp secrets.auto.tfvars.example secrets.auto.tfvars` and fill in the
-  tenancy OCID and SSH public key. It is gitignored; never commit it.
+  tenancy OCID and SSH public keys. It is gitignored; never commit it.
 - State is local (`terraform.tfstate`, gitignored), like `cloudflare/`.
   Back it up.
 
