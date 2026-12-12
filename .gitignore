@@ -117,3 +117,7 @@ llm_cache/
 ai_context/
 .ai/
 .llm/
+
+# apply-retry.sh output (contains the instance IP)
+apply-retry.out
+apply-retry.*.log
