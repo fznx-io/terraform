@@ -137,7 +137,7 @@ module "virtual_machines" {
   resource_group_name             = module.rg_production.name
   location                        = each.value.location
   vm_size                         = each.value.size
-  admin_username                  = each.value.admin_username
+  admin_username                  = var.vm_admin_username
   disable_password_authentication = true
   network_interface_ids           = [module.network_interfaces[each.key].id]
 

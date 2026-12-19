@@ -46,7 +46,6 @@ virtual_machines = {
     name                   = "vm-01"
     location               = "australiaeast"
     size                   = "Standard_B2ats_v2"
-    admin_username         = "fauzan"
     os_disk_name           = "vm-01-osdisk"
     os_disk_size_gb        = 16
     image_publisher        = "debian"
